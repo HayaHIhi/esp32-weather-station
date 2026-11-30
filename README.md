@@ -17,6 +17,29 @@ Darwin, Australia. Darwin is often warm, but its temperature can change.
 | Red LED | GPIO 32 through a 330-ohm resistor to LED anode; cathode to GND |
 | Blue LED | GPIO 19 through a 330-ohm resistor to LED anode; cathode to GND |
 
+### Circuit Diagram
+
+```
+                           ESP32 Dev Module
+                           ================
+                                   
+                    3.3V ──────┬──── OLED VCC
+                               │
+                    GPIO 26 ────┼──── OLED SDA (I2C)
+                    GPIO 27 ────┼──── OLED SCL (I2C)
+                       GND ─────┼──── OLED GND
+                               │
+                    GPIO 33 ────┼──── [Button] ──── GND  (Next City)
+                               │
+                    GPIO 25 ────┼──── [Button] ──── GND  (Previous City)
+                               │
+                    GPIO 32 ────┼──── [330Ω] ──── [Red LED] ──── GND
+                               │                   (anode)
+                    GPIO 19 ────┼──── [330Ω] ──── [Blue LED] ──── GND
+                               │                   (anode)
+                       GND ─────┴──── Common GND
+```
+
 Both buttons use internal pull-ups: pressed = LOW. All components share GND.
 The OLED I2C address is `0x3C`; no reset pin is required.
 Disconnect USB before wiring. Each bare LED needs its own series resistor;
